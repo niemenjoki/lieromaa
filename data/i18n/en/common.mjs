@@ -35,6 +35,12 @@ export const commonMessages = Object.freeze({
     licence: 'Licence',
     sourceCode: 'Source code',
   }),
+  shippingPauseNotice: Object.freeze({
+    christmas:
+      'Christmas break: no orders are shipped from {start} to {end}. You can order as usual, and deliveries resume on {resume}. Order confirmations may be delayed during the break.',
+    break:
+      'Break: no orders are shipped from {start} to {end}. You can order as usual, and deliveries resume on {resume}. Order confirmations may be delayed during the break.',
+  }),
   finnishContentNotice: Object.freeze({
     message: 'You are now viewing content that is available only in Finnish.',
     backLabel: 'Back to the English shop',

@@ -6,6 +6,7 @@ import { CartProvider } from '@/components/Cart/CartProvider';
 import FinnishContentLanguageNotice from '@/components/FinnishContentLanguageNotice/FinnishContentLanguageNotice';
 import Footer from '@/components/Footer/Footer';
 import NavigationShell from '@/components/Navigation/NavigationShell';
+import ShippingPauseNotice from '@/components/ShippingPauseNotice/ShippingPauseNotice';
 import { getCommonMessages } from '@/lib/i18n/messages.mjs';
 import { ADSENSE_CONSENT_ENABLED } from '@/lib/site/adsense';
 import { createSiteStructuredData } from '@/lib/structuredData/createSiteStructuredData';
@@ -61,6 +62,7 @@ export default function SiteShell({
             searchItems={searchItems}
             copy={copy}
           />
+          <ShippingPauseNotice copy={copy.shippingPauseNotice} language={language} />
           {language === 'fi' ? (
             <FinnishContentLanguageNotice copy={copy.finnishContentNotice} />
           ) : null}

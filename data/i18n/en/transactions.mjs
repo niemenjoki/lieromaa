@@ -15,6 +15,19 @@ export const transactionMessages = Object.freeze({
     loadingCart: 'Loading the shopping cart...',
     successMessage:
       'Thank you for your order! Your order has been received. You will receive a personal confirmation by email within 1-2 working days.',
+    // Used instead of successMessage and paidBody during a shipping pause.
+    successMessageDuringPause: Object.freeze({
+      christmas:
+        'Thank you for your order! Your order has been received. During the Christmas break, your personal confirmation email may be delayed.',
+      break:
+        'Thank you for your order! Your order has been received. During the break, your personal confirmation email may be delayed.',
+    }),
+    paidBodyDuringPause: Object.freeze({
+      christmas:
+        'Thank you for your order! Payment is confirmed. During the Christmas break, your personal order confirmation email may be delayed.',
+      break:
+        'Thank you for your order! Payment is confirmed. During the break, your personal order confirmation email may be delayed.',
+    }),
     emptyMessage: 'The shopping cart is empty.',
     successCancellation:
       'If you want to cancel for a reason other than a product defect, you can use the',

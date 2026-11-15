@@ -15,6 +15,19 @@ export const transactionMessages = Object.freeze({
     loadingCart: 'Ladataan ostoskoria...',
     successMessage:
       'Kiitos tilauksesta! Tilaus on vastaanotettu. Saat manuaalisen vahvistuksen sähköpostiisi 1-2 arkipäivän sisällä.',
+    // Used instead of successMessage and paidBody during a shipping pause.
+    successMessageDuringPause: Object.freeze({
+      christmas:
+        'Kiitos tilauksesta! Tilaus on vastaanotettu. Joulutauon aikana manuaalisen vahvistuksen saapumisessa sähköpostiisi voi olla viivettä.',
+      break:
+        'Kiitos tilauksesta! Tilaus on vastaanotettu. Tauon aikana manuaalisen vahvistuksen saapumisessa sähköpostiisi voi olla viivettä.',
+    }),
+    paidBodyDuringPause: Object.freeze({
+      christmas:
+        'Kiitos tilauksesta! Maksu on vahvistettu. Joulutauon aikana manuaalisen tilausvahvistuksen saapumisessa sähköpostiisi voi olla viivettä.',
+      break:
+        'Kiitos tilauksesta! Maksu on vahvistettu. Tauon aikana manuaalisen tilausvahvistuksen saapumisessa sähköpostiisi voi olla viivettä.',
+    }),
     emptyMessage: 'Ostoskori on tyhjä.',
     successCancellation:
       'Jos haluat tehdä peruuttamisilmoituksen muusta syystä kuin tuotteen virheen vuoksi, voit käyttää',

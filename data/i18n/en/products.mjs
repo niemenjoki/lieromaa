@@ -158,6 +158,12 @@ export const productMessages = Object.freeze({
       'Due to high demand, larger worm packs are currently limited. Smaller orders can still be placed as normal.',
     delayed:
       'Dispatch is currently delayed due to high demand. Orders placed now will be dispatched on ',
+    pause: Object.freeze({
+      christmas:
+        'Because of the Christmas break, no orders are shipped from {start} to {end}. Orders placed now will be dispatched on {date}.',
+      break:
+        'Because of a break, no orders are shipped from {start} to {end}. Orders placed now will be dispatched on {date}.',
+    }),
   }),
   price: Object.freeze({
     unavailable: 'Not available',

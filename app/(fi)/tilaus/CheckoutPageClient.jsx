@@ -7,10 +7,14 @@ import OrderEmailFallback from '@/components/OrderEmailFallback/OrderEmailFallba
 import SafeLink from '@/components/SafeLink/SafeLink';
 import { trackAnalyticsEvent } from '@/lib/analytics/events';
 import {
+  formatIsoDate,
   getEstimatedShippingDate as getEstimatedShippingDateForProducts,
+  getShippingPauseShift,
   getTodayInBusinessTimeZone,
   getVisibleEarliestShippingDate,
 } from '@/lib/commerce/shippingEstimate.mjs';
+import { getShippingPauseForDate } from '@/lib/commerce/shippingPause.mjs';
+import { getShippingPauseText } from '@/lib/commerce/shippingPauseText.mjs';
 import { normalizeDiscountCode } from '@/lib/discounts/discountCode.mjs';
 import { resolveDiscountCode } from '@/lib/discounts/resolveDiscountForSku';
 import { formatDate, formatDistance } from '@/lib/i18n/formatters.mjs';
@@ -210,23 +214,31 @@ function getEstimatedShippingDate(lines) {
 function getAvailabilityDelaySnapshot(lines) {
   const today = getTodayInBusinessTimeZone();
   const productKeys = getProductKeysFromLines(lines);
+  // A shipping pause that moves this order's shipping date is a delay too: the order system then shows the
+  // moved date as the order's earliest shipping date.
+  const pauseShift = getShippingPauseShift({
+    productKeys: getShippingScheduleKeysFromLines(lines),
+    availabilityDatesByProductKey: Object.fromEntries(
+      productKeys.map((productKey) => [
+        productKey,
+        getProductAvailability(productKey).earliestShippingDate,
+      ])
+    ),
+    orderDate: today,
+  });
 
-  return (
-    productKeys
-      .map((productKey) => {
-        const availability = getProductAvailability(productKey);
-        const product = getProductPricing(productKey);
+  const availabilityDelays = productKeys.map((productKey) => {
+    const availability = getProductAvailability(productKey);
+    const product = getProductPricing(productKey);
 
-        return getVisibleEarliestShippingDate({
-          earliestShippingDate: availability.earliestShippingDate,
-          normalHandlingWindowDays: Number(product?.schema?.handlingTime?.maxValue),
-          now: today,
-        });
-      })
-      .filter(Boolean)
-      .sort()
-      .at(-1) ?? ''
-  );
+    return getVisibleEarliestShippingDate({
+      earliestShippingDate: availability.earliestShippingDate,
+      normalHandlingWindowDays: Number(product?.schema?.handlingTime?.maxValue),
+      now: today,
+    });
+  });
+
+  return [...availabilityDelays, pauseShift?.date].filter(Boolean).sort().at(-1) ?? '';
 }
 
 function groupCartLines(lines) {
@@ -291,6 +303,10 @@ export default function CheckoutPageClient({ language }) {
   const stripeNavigationHandledRef = useRef(false);
   const { items, itemCount, isHydrated, setItemQuantity, removeItem, clearCart } =
     useCart();
+  // During a shipping pause the thank-you texts say that the confirmation may be delayed.
+  const activeShippingPause = isHydrated
+    ? getShippingPauseForDate(formatIsoDate(getTodayInBusinessTimeZone()))
+    : null;
   const shippingOptions = getCartShippingOptions(language);
   const defaultShipping = getDefaultCartShippingOption(language);
   const [step, setStep] = useState(0);
@@ -997,7 +1013,13 @@ export default function CheckoutPageClient({ language }) {
         </h2>
         <p>
           {paymentOutcome.state === 'paid'
-            ? copy.paymentOutcomes.paidBody
+            ? activeShippingPause
+              ? getShippingPauseText(
+                  copy.paidBodyDuringPause,
+                  activeShippingPause,
+                  language
+                )
+              : copy.paymentOutcomes.paidBody
             : copy.paymentOutcomes.refundedBody}
         </p>
         {paymentOutcome.orderId ? (
@@ -1034,7 +1056,17 @@ export default function CheckoutPageClient({ language }) {
 
     return (
       <div className={classes.Panel}>
-        <p>{isSubmitted ? copy.successMessage : copy.emptyMessage}</p>
+        <p>
+          {isSubmitted
+            ? activeShippingPause
+              ? getShippingPauseText(
+                  copy.successMessageDuringPause,
+                  activeShippingPause,
+                  language
+                )
+              : copy.successMessage
+            : copy.emptyMessage}
+        </p>
         {isSubmitted ? (
           <p className={classes.HelperText}>
             {copy.successCancellation}{' '}

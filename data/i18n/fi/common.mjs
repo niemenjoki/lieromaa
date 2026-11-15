@@ -35,6 +35,12 @@ export const commonMessages = Object.freeze({
     licence: 'Lisenssi',
     sourceCode: 'Lähdekoodi',
   }),
+  shippingPauseNotice: Object.freeze({
+    christmas:
+      'Joulutauko: tilauksia ei toimiteta {start}-{end}. Voit tilata normaalisti, ja toimitukset jatkuvat {resume}. Tilausvahvistuksissa voi olla viivettä tauon aikana.',
+    break:
+      'Tauko: tilauksia ei toimiteta {start}-{end}. Voit tilata normaalisti, ja toimitukset jatkuvat {resume}. Tilausvahvistuksissa voi olla viivettä tauon aikana.',
+  }),
   finnishContentNotice: Object.freeze({
     message: 'You are now viewing content that is available only in Finnish.',
     backLabel: 'Back to the English shop',

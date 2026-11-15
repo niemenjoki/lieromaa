@@ -158,6 +158,12 @@ export const productMessages = Object.freeze({
       'Olen joutunut rajoittamaan isompien matopakettien myyntiä suuren kysynnän vuoksi. Pienempiä tilauksia voi tehdä normaalisti.',
     delayed:
       'Joudun viivästyttämään tilausten lähettämistä suuren kysynnän vuoksi. Nyt tehtävät tilaukset toimitetaan ',
+    pause: Object.freeze({
+      christmas:
+        'Joulutauon vuoksi tilauksia ei toimiteta {start}-{end}. Nyt tehtävät tilaukset toimitetaan {date}.',
+      break:
+        'Tauon vuoksi tilauksia ei toimiteta {start}-{end}. Nyt tehtävät tilaukset toimitetaan {date}.',
+    }),
   }),
   price: Object.freeze({
     unavailable: 'Ei saatavilla',
