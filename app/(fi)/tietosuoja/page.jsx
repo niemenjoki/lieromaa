@@ -462,12 +462,12 @@ export default function PrivacyPage() {
             Lähetettyihin ja peruttuihin tilauksiin liittyvät henkilötiedot anonymisoidaan
             tilausjärjestelmässä automaattisesti 13 kuukauden kuluttua lähetyksestä tai
             peruutuksesta, ellei tilauksen käsittely, esimerkiksi reklamaatio, ole vielä
-            kesken. Tällöin järjestelmästä poistetaan asiakkaan yhteys- ja
-            osoitetiedot, viestit, tekninen pyyntökonteksti, lähetystunnus sekä ulkoisiin
-            järjestelmiin yhdistämisen mahdollistavat tilaus-, lasku- ja viestitunnisteet.
-            Tilauksesta säilytetään vain tilaushistorian seurantaan tarvittavat
-            ei-henkilökohtaiset tiedot, kuten tuotteet, määrät, hinnat, toimitustapa,
-            tilat ja tapahtumien ajankohdat.
+            kesken. Tällöin järjestelmästä poistetaan asiakkaan yhteys- ja osoitetiedot,
+            viestit, tekninen pyyntökonteksti, lähetystunnus sekä ulkoisiin järjestelmiin
+            yhdistämisen mahdollistavat tilaus-, lasku- ja viestitunnisteet. Tilauksesta
+            säilytetään vain tilaushistorian seurantaan tarvittavat ei-henkilökohtaiset
+            tiedot, kuten tuotteet, määrät, hinnat, toimitustapa, tilat ja tapahtumien
+            ajankohdat.
           </li>
           <li>
             Laskutukseen ja kirjanpitoon liittyviä tietoja sekä arkistoituja laskuja
