@@ -55,7 +55,7 @@ const nextConfig = {
       },
       {
         source:
-          '/opas/kompostin-hyödyntäminen/kompostitee-matokakasta-valmistus-ja-kaytto',
+          '/opas/kompostin-hy%C3%B6dynt%C3%A4minen/kompostitee-matokakasta-valmistus-ja-kaytto',
         destination:
           '/opas/kompostin-hyödyntäminen/matotee-matokakasta-valmistus-ja-kaytto',
         permanent: true,

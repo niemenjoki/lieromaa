@@ -60,3 +60,12 @@ test('retired guide URLs are no longer served as pages', async () => {
     assert.equal(safeRoutes.includes(sourcePath), false, sourcePath);
   }
 });
+
+// Next.js compares the source with the percent-encoded request path, so a source written with ä or ö never matches.
+test('every redirect source is stored percent-encoded so it matches the request path', async () => {
+  const redirects = await nextConfig.redirects();
+
+  for (const { source } of redirects) {
+    assert.match(source, /^[!-~]+$/, `${source} should be percent-encoded`);
+  }
+});
