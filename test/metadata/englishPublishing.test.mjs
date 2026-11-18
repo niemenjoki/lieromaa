@@ -120,8 +120,9 @@ describe('English publishing integration', () => {
       assert.match(englishPage.url, /^https:\/\/www\.lieromaa\.fi\/en\/products\//);
       assert.equal(finnishPage.inLanguage, 'fi');
       assert.match(finnishPage.url, /^https:\/\/www\.lieromaa\.fi\/tuotteet\//);
-      assert.equal(englishProduct.inLanguage, 'en');
-      assert.equal(finnishProduct.inLanguage, 'fi');
+      // schema.org Product has no inLanguage property; the language is on the WebPage.
+      assert.equal(englishProduct.inLanguage, undefined);
+      assert.equal(finnishProduct.inLanguage, undefined);
       assert.deepEqual(
         englishOffers.map((offer) => offer.price),
         finnishOffers.map((offer) => offer.price)

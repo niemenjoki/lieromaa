@@ -66,6 +66,7 @@ export const englishPageDefinitions = Object.freeze(
       title: 'Download your order data | Lieromaa',
       description:
         'Request a secure one-time download link for personal data connected with your Lieromaa order.',
+      robots: { index: false, follow: true },
     },
     {
       canonicalUrl: '/en/checkout',

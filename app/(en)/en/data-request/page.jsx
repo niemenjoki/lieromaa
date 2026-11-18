@@ -13,6 +13,7 @@ const pageMetadata = {
   description:
     'Request a secure one-time download link for personal data connected with your Lieromaa order.',
   canonicalUrl: getRoutePath('dataRequest', language),
+  robots: { index: false, follow: true },
 };
 
 export function generateMetadata() {

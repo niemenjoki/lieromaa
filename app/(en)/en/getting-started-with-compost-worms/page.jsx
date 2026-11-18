@@ -3,6 +3,7 @@ import FinnishContentLinks from '@/components/FinnishContentLinks/FinnishContent
 import SafeLink from '@/components/SafeLink/SafeLink';
 import { createLocalizedPageMetadata } from '@/lib/metadata/createLocalizedPageMetadata.mjs';
 import { CONTACT_EMAIL } from '@/lib/site/contact';
+import { AUTHOR_ID, ORGANIZATION_ID } from '@/lib/site/schema.mjs';
 import { createLocalizedPageStructuredData } from '@/lib/structuredData/createLocalizedPageStructuredData.mjs';
 
 import classes from '../EnglishContent.module.css';
@@ -28,11 +29,13 @@ export default function GettingStartedPage() {
   const structuredData = createLocalizedPageStructuredData({
     ...pageMetadata,
     name: 'Getting started with compost worms',
-    type: 'Article',
     breadcrumbs,
     mainEntity: {
-      '@type': 'Thing',
-      name: 'Starting a worm bin with compost worms',
+      '@type': 'Article',
+      headline: 'Getting started with compost worms',
+      inLanguage: 'en',
+      author: { '@id': AUTHOR_ID },
+      publisher: { '@id': ORGANIZATION_ID },
       description:
         'Practical first-month instructions for settling, feeding and monitoring compost worms in a home worm bin.',
     },

@@ -102,6 +102,7 @@ describe('English commerce and customer-service pages', () => {
     for (const relativePath of [
       'checkout/page.jsx',
       'cancel-order/page.jsx',
+      'data-request/page.jsx',
       'data-request/download/page.jsx',
       'review/page.jsx',
     ]) {
