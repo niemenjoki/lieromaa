@@ -332,6 +332,7 @@ export const transactionMessages = Object.freeze({
     small_fibre_mix_requires_worms:
       'Kuituseoksen 150 g pakkauksen voi tilata vain matopaketin lisävalintana.',
     worm_package_limit: 'Tilauksessa on liian monta matopakettia.',
+    worm_weight_limit: 'Tilauksessa on enemmän matoja kuin tällä hetkellä voi tilata.',
     fibre_mix_limit: 'Tilauksessa on liian monta kuituseosta.',
     invalid_discount_code: 'Alennuskoodi ei ole voimassa.',
     discount_not_applicable: 'Alennuskoodi ei koske ostoskorin tuotteita.',

@@ -102,6 +102,8 @@ export const commerceMessages = Object.freeze({
         'The 150 g compost fibre mix can only be ordered as an add-on to a worm package.',
       worm_package_limit: ({ limit }) =>
         `An order can contain no more than ${limit} worm packages.`,
+      worm_weight_limit: ({ limit }) =>
+        `An order can currently contain no more than ${limit} g of worms.`,
       fibre_mix_limit: ({ limit }) =>
         `An order can contain no more than ${limit} packs of compost fibre mix.`,
       invalid_shipping_method: () => 'The selected delivery method is not valid.',

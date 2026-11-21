@@ -108,6 +108,8 @@ export const commerceMessages = Object.freeze({
         'Kuituseoksen 150 g pakkauksen voi tilata vain matopaketin lisävalintana.',
       worm_package_limit: ({ limit }) =>
         `Yhdessä tilauksessa voi olla enintään ${limit} matopakettia.`,
+      worm_weight_limit: ({ limit }) =>
+        `Yhdessä tilauksessa voi tällä hetkellä olla matoja enintään ${limit} g.`,
       fibre_mix_limit: ({ limit }) =>
         `Yhdessä tilauksessa voi olla enintään ${limit} kuituseosta.`,
       invalid_shipping_method: () => 'Valittu toimitustapa ei ole kelvollinen.',

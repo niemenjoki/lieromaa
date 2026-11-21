@@ -335,6 +335,7 @@ export const transactionMessages = Object.freeze({
     small_fibre_mix_requires_worms:
       'The 150 g compost fibre mix can only be ordered as an add-on to a worm package.',
     worm_package_limit: 'The order contains too many worm packages.',
+    worm_weight_limit: 'The order contains more worms than can currently be ordered.',
     fibre_mix_limit: 'The order contains too many packs of compost fibre mix.',
     invalid_discount_code: 'The discount code is not valid.',
     discount_not_applicable:

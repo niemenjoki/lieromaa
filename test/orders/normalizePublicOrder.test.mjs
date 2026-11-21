@@ -14,6 +14,7 @@ import {
 import {
   getLegacyProductVariantBySku,
   getProductVariantBySku,
+  getProductVariants,
 } from '@/lib/pricing/catalog';
 import { WORM_HUNT_DISCOUNT_ENDS_ON, wormHuntConfig } from '@/lib/wormHunt/config.mjs';
 
@@ -624,6 +625,51 @@ describe('frontend public order normalization', () => {
         }),
       (error) => error?.code === 'prepared_bin_limit'
     );
+  });
+
+  test('while worm sizes are unavailable, the order holds at most the largest available package', () => {
+    const weightedWormSkus = getProductVariants('worms')
+      .filter((variant) => Number(variant.weightGrams) > 0)
+      .sort((a, b) => a.weightGrams - b.weightGrams);
+    assert.ok(
+      weightedWormSkus.length >= 2,
+      'The worm weight limit test needs at least two worm package sizes.'
+    );
+    const [smallest] = weightedWormSkus;
+    const unavailableSkus = weightedWormSkus.slice(1).map((variant) => variant.sku);
+    const packagesOverLimit = Math.floor(
+      weightedWormSkus[1].weightGrams / smallest.weightGrams
+    );
+
+    withTemporaryProductAvailability('worms', { unavailableSkus }, () => {
+      const allowedQuote = getCartOrderQuote({
+        items: [
+          { sku: smallest.sku, quantity: 1 },
+          { sku: PREPARED_BIN_SKU, parentSku: smallest.sku, quantity: 1 },
+        ],
+        shippingMethod: 'nouto',
+      });
+      expectEqual(allowedQuote.items[0].packageQuantity, 1);
+
+      assert.throws(
+        () =>
+          getCartOrderQuote({
+            items: [{ sku: smallest.sku, quantity: Math.max(2, packagesOverLimit) }],
+            shippingMethod: 'nouto',
+          }),
+        (error) =>
+          error?.code === 'worm_weight_limit' &&
+          error.values?.limit === smallest.weightGrams
+      );
+    });
+
+    withTemporaryProductAvailability('worms', ALL_WORM_SKUS_AVAILABLE, () => {
+      const quote = getCartOrderQuote({
+        items: [{ sku: smallest.sku, quantity: Math.max(2, packagesOverLimit) }],
+        shippingMethod: 'nouto',
+      });
+      expectEqual(quote.items[0].packageQuantity, Math.max(2, packagesOverLimit));
+    });
   });
 
   test('removing the last worm package also removes its prepared-bin add-on', () => {
