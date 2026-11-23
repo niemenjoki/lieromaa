@@ -45,6 +45,8 @@ public/images/**/*.jpg
 public/images/**/*.jpeg
 public/images/**/*.png
 public/images/**/*.webp
+# The portrait is a static import, and Turbopack cannot process AVIF static imports.
+!public/images/portrait2026.webp
 public/images/**/*.gif
 
 data/generated/

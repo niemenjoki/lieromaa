@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -167,7 +168,10 @@ describe('sales milestones', () => {
     assert.deepEqual(writtenSnapshot, snapshot);
     assert.equal(JSON.stringify(writtenSnapshot).includes('4687'), false);
     assert.equal(JSON.stringify(writtenSnapshot).includes('39'), false);
-    assert.deepEqual(readSalesMilestonesSnapshot(outputFile), snapshot);
+    assert.deepEqual(
+      readSalesMilestonesSnapshot({ readFile: () => readFileSync(outputFile, 'utf8') }),
+      snapshot
+    );
   });
 
   test('writes an unavailable snapshot after a fetch failure', async (context) => {
@@ -196,7 +200,11 @@ describe('sales milestones', () => {
       generatedAt: '2026-08-25T12:00:00.000Z',
     });
     assert.deepEqual(JSON.parse(await fs.readFile(outputFile, 'utf8')), snapshot);
-    assert.equal(readSalesMilestonesSnapshot(outputFile)?.available, false);
+    assert.equal(
+      readSalesMilestonesSnapshot({ readFile: () => readFileSync(outputFile, 'utf8') })
+        ?.available,
+      false
+    );
   });
 
   test('treats missing and corrupt generated artifacts as unavailable', async (context) => {
@@ -206,8 +214,14 @@ describe('sales milestones', () => {
     const outputFile = path.join(temporaryDirectory, 'sales-milestones.json');
     context.after(() => fs.rm(temporaryDirectory, { recursive: true, force: true }));
 
-    assert.equal(readSalesMilestonesSnapshot(outputFile), null);
+    assert.equal(
+      readSalesMilestonesSnapshot({ readFile: () => readFileSync(outputFile, 'utf8') }),
+      null
+    );
     await fs.writeFile(outputFile, '{not json', 'utf8');
-    assert.equal(readSalesMilestonesSnapshot(outputFile), null);
+    assert.equal(
+      readSalesMilestonesSnapshot({ readFile: () => readFileSync(outputFile, 'utf8') }),
+      null
+    );
   });
 });
