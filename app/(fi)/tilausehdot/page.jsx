@@ -178,6 +178,13 @@ export default function OrderPolicyPage() {
           vastaanottamisesta.
         </p>
         <p>
+          Kuituseoksen peruuttamisaika on lakisääteistä pidempi, 30 päivää tavaran
+          vastaanottamisesta. Muuten kuituseoksen peruuttamiseen sovelletaan samoja ehtoja
+          kuin muihin tuotteisiin: jos tuotetta on käytetty enemmän kuin sen laadun ja
+          ominaisuuksien toteamiseksi on tarpeen, voin vähentää hyvityksestä arvon
+          alenemista vastaavan summan.
+        </p>
+        <p>
           Jos haluat tehdä peruuttamisilmoituksen muusta syystä kuin tuotteen virheen
           vuoksi, voit käyttää verkkolomaketta sivulla{' '}
           <SafeLink href="/peruuta-tilaus">peruuta tilaus</SafeLink>. Ilmoituksen voi

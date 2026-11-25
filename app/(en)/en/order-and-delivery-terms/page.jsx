@@ -205,6 +205,13 @@ export default function EnglishOrderTermsPage() {
             goods are received.
           </p>
           <p>
+            The compost fibre mix has a longer cancellation period than the law requires:
+            30 days from receiving the goods. Otherwise the same terms apply as for other
+            products: if the product has been used more than is needed to establish its
+            nature, characteristics and functioning, I may deduct the reduction in value
+            from the refund.
+          </p>
+          <p>
             If you wish to notify Lieromaa of a cancellation for a reason other than a
             defect, you may use the{' '}
             <SafeLink href="/en/cancel-order">Cancel order</SafeLink> form in the English

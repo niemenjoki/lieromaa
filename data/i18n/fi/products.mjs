@@ -62,7 +62,7 @@ export const productMessages = Object.freeze({
           'Vehnälese, kauralese, soijarouhe, vehnäjauho, puutarhakalkki, zeoliitti, basaltti',
         returnPolicyName: 'Peruuttamisoikeus',
         returnPolicyText:
-          'Kuituseoksella on 14 päivän peruuttamisoikeus tilaus- ja toimitusehtojen mukaisesti. Jos pakkaus on avattu ja tuotetta on käytetty enemmän kuin sen laadun toteamiseksi on tarpeen, voin vähentää hyvityksestä arvon alenemista vastaavan summan. Jos tuotteessa tai toimituksessa on virhe, asia käsitellään erikseen asiakaspalvelun kautta.',
+          'Kuituseoksella on 30 päivän peruuttamisoikeus tilaus- ja toimitusehtojen mukaisesti. Palautuskuluista vastaa asiakas. Jos pakkaus on avattu ja tuotetta on käytetty enemmän kuin sen laadun toteamiseksi on tarpeen, voin vähentää hyvityksestä arvon alenemista vastaavan summan. Jos tuotteessa tai toimituksessa on virhe, asia käsitellään erikseen asiakaspalvelun kautta.',
       }),
     }),
   }),

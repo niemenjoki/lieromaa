@@ -149,8 +149,13 @@ export const productCatalogContentSource = {
         material:
           'Vehnälese, kauralese, soijarouhe, vehnäjauho, puutarhakalkki, zeoliitti, basaltti',
       },
+      // Kuituseokselle 30 päivän peruuttamisaika (käyttäjä 25.11.2026); madoilla peruuttamisoikeutta ei ole.
+      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+      merchantReturnDays: 30,
+      returnMethod: 'https://schema.org/ReturnByMail',
+      returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
       returnPolicyText:
-        'Kuituseoksella on 14 päivän peruuttamisoikeus tilaus- ja toimitusehtojen mukaisesti. Jos pakkaus on avattu ja tuotetta on käytetty enemmän kuin sen laadun toteamiseksi on tarpeen, voin vähentää hyvityksestä arvon alenemista vastaavan summan. Jos tuotteessa tai toimituksessa on virhe, asia käsitellään erikseen asiakaspalvelun kautta.',
+        'Kuituseoksella on 30 päivän peruuttamisoikeus tilaus- ja toimitusehtojen mukaisesti. Palautuskuluista vastaa asiakas. Jos pakkaus on avattu ja tuotetta on käytetty enemmän kuin sen laadun toteamiseksi on tarpeen, voin vähentää hyvityksestä arvon alenemista vastaavan summan. Jos tuotteessa tai toimituksessa on virhe, asia käsitellään erikseen asiakaspalvelun kautta.',
     },
   },
 };

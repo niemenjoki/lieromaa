@@ -62,7 +62,7 @@ export const productMessages = Object.freeze({
           'Wheat bran, oat bran, soya meal, wheat flour, garden lime, zeolite and basalt',
         returnPolicyName: 'Cancellation rights',
         returnPolicyText:
-          'The compost fibre mix has a 14-day right of withdrawal under the order and delivery terms. If the package has been opened and the product used more than is needed to establish its nature, I may deduct the reduction in value from the refund. I will handle any problems with the product or delivery separately through customer service.',
+          'The compost fibre mix has a 30-day right of withdrawal under the order and delivery terms. The customer pays the return costs. If the package has been opened and the product used more than is needed to establish its nature, I may deduct the reduction in value from the refund. I will handle any problems with the product or delivery separately through customer service.',
       }),
     }),
   }),
