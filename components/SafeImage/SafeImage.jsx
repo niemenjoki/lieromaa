@@ -31,8 +31,15 @@ function getBundledBasename(src) {
   return `${match[1]}.${match[2].toLowerCase()}`;
 }
 
+// Vercel serves statically imported images from /_next/static/immutable/media/ when the site is built with Turbopack.
+const STATIC_MEDIA_PREFIXES = ['/_next/static/media/', '/_next/static/immutable/media/'];
+
+function isStaticMediaSrc(src) {
+  return STATIC_MEDIA_PREFIXES.some((prefix) => src.startsWith(prefix));
+}
+
 function isSafeSrc(src, safePath) {
-  if (safePath && src.startsWith('/_next/static/media/')) {
+  if (safePath && isStaticMediaSrc(src)) {
     return safePathSet.has(safePath);
   }
 
@@ -40,7 +47,7 @@ function isSafeSrc(src, safePath) {
     return true;
   }
 
-  if (!src.startsWith('/_next/static/media/')) {
+  if (!isStaticMediaSrc(src)) {
     return false;
   }
 
