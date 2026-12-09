@@ -349,5 +349,14 @@
     "displayName": "",
     "submittedAt": "2026-11-16T16:01:16.452Z",
     "purchasedProducts": ["worms"]
+  },
+  {
+    "language": "fi",
+    "productKey": "worms",
+    "rating": 4,
+    "review": "Kaikki hyvin. Minä tykkään",
+    "displayName": "",
+    "submittedAt": "2026-12-08T09:55:27.553Z",
+    "purchasedProducts": ["worms"]
   }
 ]
